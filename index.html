@@ -332,6 +332,548 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:9px;f
   .photon-card{aspect-ratio:auto;min-height:0}
   .lb{padding:54px 12px 64px}.lb-nav{width:34px;height:34px;font-size:1.1rem}
 }
+/* === Hero Stage (mobile) START === */
+.hero-mwrap,.hero-mdesc-below{display:none}
+@media(max-width:768px){
+  html,body,.stage{overflow-x:clip;max-width:100%}
+  .hero{
+    --hero-bg-top:#112D33;
+    --hero-bg-edge:#1C3639;
+    --hero-bg-bottom:#153238;
+    height:auto!important;
+    min-height:0!important;
+    width:100%;
+    overflow:hidden;
+    background:var(--hero-bg-edge);
+  }
+  #heroVid,.hero>.scrim,.hero>.hmeta,.hero>.hud{display:none!important}
+  .hero-mwrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    width:100%;
+    min-height:calc(100vh - 54px);
+    min-height:calc(100svh - 54px);
+    min-height:calc(var(--vh-px,100svh) - 54px);
+    overflow:hidden;
+    background:linear-gradient(180deg,var(--hero-bg-top) 0%,var(--hero-bg-edge) 45%,var(--hero-bg-edge) 72%,var(--hero-bg-bottom) 100%);
+  }
+  .hero-mstage{
+    /* Anchor coordinates (% of stage box) */
+    --mouth-x:58%;
+    --mouth-y:52%;
+    --bubble-x:66%;
+    --bubble-y:22%;
+    --bubble-tail-x:66%;
+    --bubble-tail-y:30%;
+    --hint-x:22%;
+    --hint-y:80%;
+    --hint-pill-x:40%;
+    --hint-pill-y:79.5%;
+    position:relative;
+    width:min(100vw,calc((100vh - 54px) * 1449 / 2576));
+    width:min(100vw,calc((100svh - 54px) * 1449 / 2576));
+    width:min(100vw,calc((var(--vh-px,100svh) - 54px) * 1449 / 2576));
+    max-width:100%;
+    aspect-ratio:1449 / 2576;
+    margin-inline:auto;
+    overflow:visible;
+    touch-action:pan-y;
+    user-select:none;
+    -webkit-tap-highlight-color:transparent;
+    cursor:pointer;
+    outline:none;
+  }
+  .hero-mstage.has-side-gap .hero-mrig{
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);
+    mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);
+  }
+  .hero-mstage:focus-visible{box-shadow:inset 0 0 0 2px #f2c9a8}
+  .hero-mstage.is-happy{--bubble-x:68%}
+  .hero-mrig{
+    position:relative;
+    width:100%;
+    height:100%;
+    transform-origin:50% 82%;
+    animation:mHeroBreathe 4s ease-in-out infinite;
+    will-change:transform;
+  }
+  .hero-mrig.is-squish{
+    animation:mHeroSquish .38s cubic-bezier(.22,1.28,.36,1) 1;
+  }
+  .hero-mrig picture,.hero-mrig img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:fill;
+    pointer-events:none;
+  }
+  .hero-mframe-2{opacity:1;z-index:1;transition:opacity .2s ease}
+  .hero-mframe-3{opacity:0;z-index:2;transition:opacity .08s linear}
+  .hero-mframe-4{opacity:0;z-index:3;transition:opacity .2s ease}
+  .hero-mstage.is-expect .hero-mframe-3{opacity:1}
+  .hero-mstage.is-happy .hero-mframe-4{opacity:1}
+  /* Subtle top/bottom feather to ensure zero seam on taller viewports */
+  .hero-mstage::before,.hero-mstage::after{
+    content:"";position:absolute;left:0;right:0;height:14px;pointer-events:none;z-index:4;
+  }
+  .hero-mstage::before{top:-1px;background:linear-gradient(180deg,var(--hero-bg-top),transparent)}
+  .hero-mstage::after{bottom:-1px;background:linear-gradient(0deg,var(--hero-bg-bottom),transparent)}
+
+  /* Top title overlay: centered to viewport */
+  .hero-mtop{
+    position:absolute;
+    top:12px;
+    left:16px;
+    right:16px;
+    z-index:6;
+    text-align:center;
+    pointer-events:none;
+  }
+  .hero-mtop .mk{
+    font:500 .66rem var(--mono);
+    letter-spacing:.09em;
+    color:#f2c9a8;
+    margin-bottom:4px;
+  }
+  .hero-mtop .mt{
+    margin:0;
+    font-size:clamp(1.45rem,6.4vw,1.82rem);
+    font-weight:700;
+    line-height:1.15;
+    letter-spacing:-.01em;
+    color:#fff;
+    text-shadow:0 2px 12px rgba(0,0,0,.32);
+  }
+
+  /* Bottom CTA overlay: centered to viewport */
+  .hero-mcta{
+    position:absolute;
+    left:16px;
+    right:16px;
+    bottom:max(14px,env(safe-area-inset-bottom,0px));
+    z-index:7;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    pointer-events:none;
+  }
+  .hero-mcta a{pointer-events:auto}
+  .hero-mcta .mpri{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    padding:10px 24px;
+    background:#e5604b;
+    border:1px solid #e5604b;
+    color:#fff;
+    font-size:.86rem;
+    font-weight:600;
+    letter-spacing:.02em;
+    box-shadow:0 6px 18px rgba(0,0,0,.28);
+  }
+  .hero-mcta .msec{
+    font-size:.76rem;
+    color:rgba(242,241,238,.86);
+    border-bottom:1px solid rgba(242,241,238,.36);
+    padding-bottom:2px;
+  }
+
+  /* Speech bubble + tail pointing right to --bubble-tail-y (30%) */
+  .hero-mbubble-wrap{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:6;
+  }
+  .hero-mbubble{
+    position:absolute;
+    left:clamp(30%,var(--bubble-x),68%);
+    top:var(--bubble-y);
+    transform:translate(-50%,-50%) translateY(6px) scale(.94);
+    width:max-content;
+    max-width:min(58%,calc(100vw - 32px));
+    padding:8px 12px;
+    border-radius:14px;
+    background:rgba(250,250,248,.96);
+    color:#141414;
+    font-size:14px;
+    font-weight:600;
+    line-height:1.38;
+    text-align:center;
+    white-space:normal;
+    word-break:break-word;
+    box-shadow:0 8px 22px rgba(0,0,0,.28);
+    opacity:0;
+    transition:opacity .3s ease,transform .28s cubic-bezier(.22,1.2,.36,1);
+    will-change:transform,opacity;
+  }
+  .hero-mbubble::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:calc(100% - 2px);
+    width:12px;
+    height:15px;
+    background:rgba(250,250,248,.96);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform:translateX(-50%);
+    pointer-events:none;
+  }
+  .hero-mbubble.is-long{font-size:13px;line-height:1.34}
+  .hero-mbubble.show{
+    opacity:1;
+    transform:translate(-50%,-50%) translateX(var(--bx-shift,0px)) translateY(0) scale(1);
+  }
+
+  /* Foot paper-ball pulse ring (strictly on the paper balls at 22%, 80%) */
+  .hero-mpulse{
+    position:absolute;
+    left:var(--hint-x);
+    top:var(--hint-y);
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    border:2px solid rgba(242,201,168,.85);
+    transform:translate(-50%,-50%) scale(.75);
+    opacity:0;
+    pointer-events:none;
+    z-index:5;
+    transition:opacity .3s ease;
+  }
+  .hero-mpulse.show{
+    opacity:1;
+    animation:mHeroPulse 1.9s ease-out infinite;
+  }
+  /* Foot hint capsule positioned to the right of the paper balls (40%, 79.5%) with left arrow */
+  .hero-mhint{
+    position:absolute;
+    left:var(--hint-pill-x);
+    top:var(--hint-pill-y);
+    transform:translate(0,-50%) translateY(4px);
+    padding:4px 10px;
+    border-radius:999px;
+    background:rgba(12,13,16,.86);
+    border:1px solid rgba(242,201,168,.5);
+    color:#f2c9a8;
+    font-size:.7rem;
+    font-weight:500;
+    letter-spacing:.04em;
+    white-space:nowrap;
+    opacity:0;
+    pointer-events:none;
+    z-index:6;
+    transition:opacity .3s ease,transform .3s ease;
+    will-change:transform,opacity;
+  }
+  .hero-mhint::before{
+    content:"";
+    position:absolute;
+    left:-6px;
+    top:50%;
+    width:0;
+    height:0;
+    border-top:5px solid transparent;
+    border-bottom:5px solid transparent;
+    border-right:6px solid rgba(12,13,16,.86);
+    transform:translateY(-50%);
+  }
+  .hero-mhint.show{
+    opacity:1;
+    transform:translate(0,-50%) translateY(0);
+    animation:none;
+  }
+
+  /* Flying paper ball (created dynamically on click and removed onfinish) */
+  .hero-mpaper{
+    position:fixed;
+    left:0;
+    top:0;
+    width:26px;
+    height:26px;
+    margin:-13px 0 0 -13px;
+    pointer-events:none;
+    z-index:60;
+    will-change:transform,opacity;
+  }
+
+  /* Long intro text preserved in DOM below stage (visible on scroll) */
+  .hero-mdesc-below{
+    display:block;
+    width:100%;
+    padding:18px 18px 24px;
+    background:#0e252a;
+    color:rgba(242,241,238,.9);
+    font-size:.84rem;
+    line-height:1.75;
+    border-top:1px solid rgba(255,255,255,.08);
+  }
+  .hero-mdesc-below .mid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px 10px;
+    font-size:.76rem;
+    color:#f2c9a8;
+    margin-bottom:8px;
+  }
+  .hero-mdesc-below p{margin:0}
+  .hero-mdesc-below .line{display:block}
+
+  /* Debug anchor dots (?debug) */
+  .hero-mdbg{display:none;position:absolute;width:10px;height:10px;border-radius:50%;background:#ff2d55;border:2px solid #fff;box-shadow:0 0 0 1px #000;transform:translate(-50%,-50%);pointer-events:none;z-index:12}
+  .hero-mdbg::after{content:attr(data-k);position:absolute;left:12px;top:-6px;padding:1px 5px;border-radius:4px;background:rgba(0,0,0,.82);color:#fff;font:600 10px/1.3 var(--mono);white-space:nowrap}
+  .hero-mstage.is-debug .hero-mdbg{display:block}
+  .hero-mdbg[data-k="mouth"]{left:var(--mouth-x);top:var(--mouth-y)}
+  .hero-mdbg[data-k="bubble"]{left:clamp(30%,var(--bubble-x),68%);top:var(--bubble-y)}
+  .hero-mdbg[data-k="tail"]{left:var(--bubble-tail-x);top:var(--bubble-tail-y)}
+  .hero-mdbg[data-k="hint"]{left:var(--hint-x);top:var(--hint-y)}
+
+  @keyframes mHeroBreathe{
+    0%,100%{transform:translateY(0) scale(1,1)}
+    50%{transform:translateY(-.8%) scale(1.008,.994)}
+  }
+  @keyframes mHeroSquish{
+    0%{transform:scale(1,1)}
+    35%{transform:scale(1.05,.94)}
+    70%{transform:scale(.98,1.03)}
+    100%{transform:scale(1,1)}
+  }
+  @keyframes mHeroPulse{
+    0%{transform:translate(-50%,-50%) scale(.72);opacity:.9}
+    100%{transform:translate(-50%,-50%) scale(1.55);opacity:0}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .hero-mrig,.hero-mpulse.show{animation:none!important}
+    .hero-mbubble,.hero-mhint,.hero-mframe-2,.hero-mframe-3,.hero-mframe-4{transition:none!important}
+  }
+}
+/* === Hero Stage (mobile) END === */
+/* === Chapter Rhythm (mobile) START === */
+@media(max-width:768px){
+  :root{
+    --ch-bg-a:#fafaf8;
+    --ch-bg-b:#f1f4f3;
+    --ch-dark:#153238;
+    --ch-accent:#e5604b;
+    --ch-ink:#141414;
+    --ch-ink-soft:#3d4349;
+    --gap-chapter:clamp(72px,18vw,80px);
+    --gap-act:clamp(36px,8vw,48px);
+    --gap-block:clamp(18px,4.5vw,24px);
+  }
+  /* 4.1 Hero-to-00 72px soft gradient bridge (placed below hero-mdesc-below, never touches Hero Stage) */
+  #overview{background:var(--ch-bg-a)!important;color:var(--ch-ink)!important;padding-bottom:clamp(28px,6vw,34px)}
+  #overview .feat-wrap{
+    position:relative;
+    padding:calc(72px + var(--gap-block)) var(--pad) 0;
+    background:var(--ch-bg-a);
+  }
+  #overview .feat-wrap::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;right:0;
+    height:72px;
+    background:linear-gradient(180deg,#0e252a 0%,#3d6366 32%,#9eb7b5 64%,#e2ebe9 86%,var(--ch-bg-a) 100%);
+    background:linear-gradient(180deg in oklab,#0e252a 0%,#486e70 36%,#b2c8c5 72%,var(--ch-bg-a) 100%);
+    pointer-events:none;
+  }
+  #overview .trans{padding:var(--gap-act) var(--pad) 0}
+  #overview .trans-head,#overview .tl{margin-bottom:var(--gap-block)}
+  #overview .nums{margin:var(--gap-act) var(--pad) 0}
+
+  /* 3 & 4.4 Chapter background alternation & seamless 48px inter-chapter transitions (inside chapter gap, total ~96-110px) */
+  .ch{
+    position:relative;
+    padding:var(--gap-chapter) var(--pad) clamp(28px,6vw,34px);
+    border-bottom:0;
+    color:var(--ch-ink);
+    --ink:var(--ch-ink);
+    --ink-2:var(--ch-ink-soft);
+    --accent:var(--ch-accent);
+  }
+  .ch::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;right:0;
+    height:48px;
+    pointer-events:none;
+  }
+  #p01{background:var(--ch-bg-b)}
+  #p01::before{background:linear-gradient(180deg,var(--ch-bg-a) 0%,var(--ch-bg-b) 100%)}
+  #p02{background:var(--ch-bg-a)}
+  #p02::before{background:linear-gradient(180deg,var(--ch-bg-b) 0%,var(--ch-bg-a) 100%)}
+  #p03{background:var(--ch-bg-b)}
+  #p03::before{background:linear-gradient(180deg,var(--ch-bg-a) 0%,var(--ch-bg-b) 100%)}
+  #p04{background:var(--ch-bg-a)}
+  #p04::before{background:linear-gradient(180deg,var(--ch-bg-b) 0%,var(--ch-bg-a) 100%)}
+  #p05{background:var(--ch-bg-b)}
+  #p05::before{background:linear-gradient(180deg,var(--ch-bg-a) 0%,var(--ch-bg-b) 100%)}
+
+  /* 06 Contact dark teal section echoing Hero */
+  #summary{
+    background:var(--ch-dark)!important;
+    color:#fafaf8!important;
+    --ink:#fafaf8;
+    --ink-2:rgba(250,250,248,.84);
+    --muted:#f2c9a8;
+    --line:rgba(242,201,168,.24);
+    --accent:var(--ch-accent);
+    padding-bottom:calc(var(--gap-chapter) * 0.85);
+  }
+  #summary::before{
+    height:56px;
+    background:linear-gradient(180deg,var(--ch-bg-b) 0%,#cbdcd9 26%,#6e9493 60%,#2b5054 84%,var(--ch-dark) 100%);
+    background:linear-gradient(180deg in oklab,var(--ch-bg-b) 0%,#8eb0ae 45%,#2d5256 78%,var(--ch-dark) 100%);
+  }
+  #summary .no,#summary .q strong,#summary .contact a{color:#f2c9a8}
+  #summary h2 small{color:rgba(250,250,248,.82)}
+  #summary .hd{border-top-color:rgba(242,201,168,.25)}
+  /* 06 Contact 3-tier button hierarchy: Mail > WeChat > Demos */
+  #summary .cta-mail{background:#e5604b;border:1px solid #e5604b;color:#fff}
+  #summary .cta-sec{background:transparent;border:1px solid #f2c9a8;color:#fafaf8}
+  #summary .demos{gap:8px}
+  #summary .demos .btn{
+    background:transparent;
+    border:1px solid rgba(250,250,248,.35);
+    color:rgba(250,250,248,.88);
+    font-size:.8rem;
+    padding:8px 14px;
+    font-weight:400;
+  }
+
+  /* 4.2 Chapter header: hairline + oversized faint number + overlapped title */
+  .ch .hd{
+    display:block;
+    border-top:1px solid rgba(20,20,20,.25);
+    padding-top:14px;
+    margin-bottom:var(--gap-block);
+  }
+  .ch .bn{
+    font-size:clamp(64px,22vw,112px);
+    line-height:1;
+    font-weight:800;
+    letter-spacing:-.04em;
+    color:rgba(21,50,56,.18);
+    -webkit-text-stroke:0;
+    margin:0;
+    user-select:none;
+  }
+  #summary .bn{color:rgba(242,201,168,.16)}
+  .ch .bn + div{
+    position:relative;
+    z-index:1;
+    margin-top:8px;
+  }
+  .ch h2{
+    font-size:clamp(1.75rem,7vw,2.25rem);
+    line-height:1.18;
+  }
+
+  /* 4.3 Act heading downgrade (.sub) — WCAG >= 4.5:1 on both bg-a and bg-b */
+  .ch .sub{
+    font-size:13px;
+    letter-spacing:.12em;
+    color:var(--ch-ink-soft);
+    opacity:.85;
+    border-top:1px dashed rgba(20,20,20,.3);
+    padding-top:28px;
+    margin:var(--gap-act) 0 var(--gap-block);
+  }
+  #summary .sub{color:#f2c9a8;opacity:.88;border-top-color:rgba(242,201,168,.3)}
+
+  /* 3. Consolidate scattered mobile margins into 3-tier spacing */
+  .ch .info{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    margin:var(--gap-block) 0 var(--gap-act);
+  }
+  .ch .info>div,.ch .info dd{min-width:0;overflow-wrap:anywhere}
+  @media(max-width:380px){
+    .ch .info{grid-template-columns:1fr}
+  }
+  .ch .r,.ch .r-eq,.ch .steps,.ch .note,.ch .aw,.ch .emo,.ch .more-box{margin-bottom:var(--gap-block)}
+  .ch .it{margin:var(--gap-act) 0 var(--gap-block)}
+  .ch .oc{margin-top:var(--gap-act)}
+  .ch .band{margin:var(--gap-act) calc(-1 * var(--pad));padding:var(--gap-act) var(--pad)}
+  .ch .role-bar{margin:0 0 var(--gap-block)}
+
+  /* 4.7 Chapter 04 extra breathing around 33-item carousel & B2B block */
+  #p04 .band{margin-top:calc(var(--gap-act) + var(--gap-block));margin-bottom:calc(var(--gap-act) + var(--gap-block))}
+  /* Optional: 04-B merch carousel dark teal backdrop echoing Hero & 06 */
+  #p04 .band:has(.merch-wrap){background:var(--ch-dark);--bg:var(--ch-dark)}
+  #p04 .band + .it{
+    margin-top:var(--gap-act);
+    padding-top:28px;
+    border-top:1px dashed rgba(20,20,20,.3);
+  }
+  #p04 .band + .it::before{
+    content:"B 端定制合作";
+    display:block;
+    font:500 13px/1.4 var(--mono);
+    letter-spacing:.12em;
+    color:var(--ch-ink-soft);
+    opacity:.85;
+    margin-bottom:var(--gap-block);
+  }
+
+  /* Anti-orphan typography for small kicker labels at 360px+ */
+  .ip-head-k,.sec-kicker,.no{
+    letter-spacing:.04em;
+    font-size:.7rem;
+    line-height:1.5;
+    text-wrap:balance;
+  }
+
+  /* Step 2: Progressive-enhancement reveal animation (only when JS adds html.js-reveal) */
+  html.js-reveal .cr-pending{
+    opacity:0;
+    transform:translateY(24px);
+    will-change:transform,opacity;
+  }
+  html.js-reveal .cr-in{
+    opacity:1;
+    transform:none;
+    transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);
+  }
+  /* Step 3: scroll-margin-top (align chapter hairline ~16px below 54px mbar; #summary gradient top right below mbar) */
+  #overview{
+    scroll-margin-top:calc(54px + env(safe-area-inset-top,0px));
+  }
+  #p01,#p02,#p03,#p04,#p05{
+    scroll-margin-top:calc(54px + env(safe-area-inset-top,0px) + 16px - var(--gap-chapter) - 22px);
+  }
+  #summary{
+    scroll-margin-top:calc(54px + env(safe-area-inset-top,0px) + 4px);
+  }
+  .mbar-cur{
+    margin-left:auto;
+    max-width:44vw;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    font:500 12px/1.2 var(--mono);
+    letter-spacing:.04em;
+    color:var(--ink-2);
+    opacity:0;
+    transition:opacity .16s ease;
+    pointer-events:none;
+  }
+  .mbar-cur.show{opacity:.85}
+  @media(prefers-reduced-motion:reduce){
+    html.js-reveal .cr-pending,html.js-reveal .cr-in{
+      opacity:1!important;
+      transform:none!important;
+      transition:none!important;
+    }
+    .mbar-cur{transition:none!important}
+  }
+}
+/* === Chapter Rhythm (mobile) END === */
 </style>
 </head>
 <body>
@@ -377,8 +919,49 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:9px;f
   <!-- ================= 00 首屏、代表项目卡与职业转型 ================= -->
   <section id="overview" data-tone="light" style="background:var(--bg);color:var(--ink)">
     <div class="hero" id="hero">
-      <video class="hero-bg" id="heroVid" src="assets/video/v3-m1-catch.mp4" poster="assets/img/v3-hero-01.jpg" autoplay muted loop playsinline></video>
+      <video class="hero-bg" id="heroVid" data-src="assets/video/v3-m1-catch.mp4" data-poster="assets/img/v3-hero-01.jpg" muted loop playsinline preload="none"></video>
       <div class="scrim"></div>
+      <!-- === Hero Stage (mobile) START === -->
+      <div class="hero-mwrap" id="heroMWrap">
+        <div class="hero-mtop">
+          <div class="mk">PORTFOLIO · 上海 · AI 消费硬件 · 智能玩具</div>
+          <div class="mt">做有人味的产品</div>
+        </div>
+        <div class="hero-mstage" id="heroMStage" role="button" tabindex="0" aria-label="点一下，喂小恶魔一个纸团">
+          <div class="hero-mrig" id="heroMRig">
+            <picture class="hero-mframe-2">
+              <source media="(max-width: 768px)" srcset="assets/img/hero/2-750.webp 750w, assets/img/hero/2.webp 1080w" sizes="(max-width: 768px) 100vw, 1px" type="image/webp">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="情绪吞食者 · 大嘴小恶魔待机" decoding="async" fetchpriority="high">
+            </picture>
+            <picture class="hero-mframe-3">
+              <source media="(max-width: 768px)" srcset="assets/img/hero/3-750.webp 750w, assets/img/hero/3.webp 1080w" sizes="(max-width: 768px) 100vw, 1px" type="image/webp">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true" decoding="async">
+            </picture>
+            <picture class="hero-mframe-4">
+              <source media="(max-width: 768px)" srcset="assets/img/hero/4-750.webp 750w, assets/img/hero/4.webp 1080w" sizes="(max-width: 768px) 100vw, 1px" type="image/webp">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true" decoding="async">
+            </picture>
+          </div>
+          <div class="hero-mbubble-wrap">
+            <div class="hero-mbubble" id="heroMBubble" role="status" aria-live="polite"></div>
+          </div>
+          <span class="hero-mpulse" id="heroMPulse" aria-hidden="true"></span>
+          <div class="hero-mhint" id="heroMHint" aria-hidden="true">点一下，喂它</div>
+          <span class="hero-mdbg" data-k="mouth" aria-hidden="true"></span>
+          <span class="hero-mdbg" data-k="bubble" aria-hidden="true"></span>
+          <span class="hero-mdbg" data-k="tail" aria-hidden="true"></span>
+          <span class="hero-mdbg" data-k="hint" aria-hidden="true"></span>
+        </div>
+        <div class="hero-mcta">
+          <a href="#try" class="mpri">体验纸团投喂 ↓</a>
+          <a href="#featured" class="msec">查看代表项目 ↓</a>
+        </div>
+      </div>
+      <div class="hero-mdesc-below">
+        <div class="mid"><span>王伟</span><span>AI 消费硬件</span><span>智能玩具</span><span>游戏化互动</span><span>文创周边</span></div>
+        <p><span class="line">上班时有些烦恼说不出口，我做了一只能接住纸团烦恼的桌面小怪物。</span><span class="line">有些积木拼完只能静止，我做了一套能从平面折成立体的动态结构。</span><span class="line">15 年建筑设计出身，现在用 AI 敏捷工作流，把有温度的硬件与互动产品从 0 做到 1。</span></p>
+      </div>
+      <!-- === Hero Stage (mobile) END === -->
       <div class="hmeta">
         <span>PORTFOLIO · 上海</span>
       </div>
@@ -1003,7 +1586,205 @@ $$('.r-eq figure img').forEach(img=>{
 
 /* 1. Hero Fixed Video & Mobile Directory Drawer */
 const heroVid=$('#heroVid');
-if(heroVid&&reduced){heroVid.removeAttribute('autoplay');heroVid.pause();}
+/* === Hero Stage (mobile) START === */
+(()=>{
+  const mqDesktop=window.matchMedia('(min-width: 769px)');
+  const syncDesktopVideo=()=>{
+    if(!heroVid)return;
+    if(mqDesktop.matches){
+      if(!heroVid.getAttribute('poster')&&heroVid.dataset.poster)heroVid.poster=heroVid.dataset.poster;
+      if(!heroVid.getAttribute('src')&&heroVid.dataset.src){
+        heroVid.src=heroVid.dataset.src;
+        heroVid.load();
+      }
+      if(!reduced){
+        const p=heroVid.play();
+        if(p&&p.catch)p.catch(()=>{});
+      }else{
+        heroVid.pause();
+      }
+    }else if(!heroVid.paused){
+      heroVid.pause();
+    }
+  };
+  syncDesktopVideo();
+  if(mqDesktop.addEventListener)mqDesktop.addEventListener('change',syncDesktopVideo);
+
+  const wrap=$('#heroMWrap'),stage=$('#heroMStage'),rig=$('#heroMRig'),bubble=$('#heroMBubble'),pulse=$('#heroMPulse'),hint=$('#heroMHint');
+  if(!wrap||!stage||!rig||!bubble||!pulse||!hint)return;
+
+  if(new URLSearchParams(location.search).has('debug'))stage.classList.add('is-debug');
+
+  let state='idle'; // 'idle' | 'flying' | 'happy'
+  let interacted=false,lastPick=-1,activeBall=null;
+  const timers=[];
+  const addTimer=(fn,ms)=>{const id=setTimeout(fn,ms);timers.push(id);return id;};
+  const clearAllTimers=()=>{while(timers.length)clearTimeout(timers.pop());};
+  const cleanupBall=()=>{if(activeBall){activeBall.remove();activeBall=null;}};
+
+  const getBigmouthLines=()=>{
+    const list=(window.FEED_ANSWERS&&window.FEED_ANSWERS.answers)||[];
+    return list.map(item=>item&&item.characters&&item.characters.bigmouth).filter(Boolean);
+  };
+  const pickRandomLine=()=>{
+    const lines=getBigmouthLines();
+    if(!lines.length)return '把烦恼揉成纸团，尽管扔过来！';
+    let idx=Math.floor(Math.random()*lines.length);
+    if(lines.length>1&&idx===lastPick)idx=(idx+1)%lines.length;
+    lastPick=idx;
+    return lines[idx];
+  };
+  const clampBubbleInViewport=()=>{
+    bubble.style.setProperty('--bx-shift','0px');
+    const r=bubble.getBoundingClientRect();
+    const pad=12,vw=window.innerWidth;
+    let dx=0;
+    if(r.left<pad)dx=pad-r.left;
+    else if(r.right>vw-pad)dx=(vw-pad)-r.right;
+    if(dx!==0)bubble.style.setProperty('--bx-shift',`${dx.toFixed(1)}px`);
+  };
+  const showBubble=text=>{
+    bubble.textContent=text;
+    bubble.classList.toggle('is-long',text.length>24);
+    bubble.classList.add('show');
+    requestAnimationFrame(clampBubbleInViewport);
+  };
+  const hideBubble=()=>{
+    bubble.classList.remove('show');
+  };
+  const getMouthPoint=()=>{
+    const r=stage.getBoundingClientRect();
+    const cs=getComputedStyle(stage);
+    const mx=parseFloat(cs.getPropertyValue('--mouth-x'))||58;
+    const my=parseFloat(cs.getPropertyValue('--mouth-y'))||52;
+    return {x:r.left+r.width*(mx/100),y:r.top+r.height*(my/100)};
+  };
+  const runFeedSequence=(x0,y0)=>{
+    if(mqDesktop.matches)return;
+    if(state==='flying')return; // Ignore clicks during flight
+    clearAllTimers();
+    cleanupBall();
+    interacted=true;
+    pulse.classList.remove('show');
+    hint.classList.remove('show');
+    hideBubble();
+    stage.classList.remove('is-happy','is-expect');
+    rig.classList.remove('is-squish');
+
+    if(reduced||!Element.prototype.animate){
+      state='happy';
+      stage.classList.add('is-happy');
+      showBubble(pickRandomLine());
+      addTimer(()=>{hideBubble();},2200);
+      addTimer(()=>{stage.classList.remove('is-happy');state='idle';},2500);
+      return;
+    }
+
+    state='flying';
+    stage.classList.add('is-expect');
+
+    const target=getMouthPoint();
+    const midX=(x0+target.x)/2;
+    const midY=Math.min(y0,target.y)-Math.max(44,Math.min(100,Math.hypot(target.x-x0,target.y-y0)*0.3));
+    const ball=document.createElement('span');
+    ball.className='hero-mpaper';
+    ball.innerHTML='<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M16 3l6 3 6 7-3 10-9 6-9-4-4-9 5-9z" fill="#fafaf8" stroke="#c8c5be" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12l7 4 7-5M16 16l-2 10M11 21l8-2" fill="none" stroke="#d8d4cb" stroke-width="1.3" stroke-linecap="round"/></svg>';
+    document.body.appendChild(ball);
+    activeBall=ball;
+
+    const anim=ball.animate([
+      {transform:`translate3d(${x0}px,${y0}px,0) scale(1.05) rotate(0deg)`,opacity:1},
+      {transform:`translate3d(${midX}px,${midY}px,0) scale(.9) rotate(175deg)`,opacity:1,offset:.52},
+      {transform:`translate3d(${target.x}px,${target.y}px,0) scale(.34) rotate(350deg)`,opacity:.18}
+    ],{duration:450,easing:'cubic-bezier(.25,.6,.35,1)',fill:'forwards'});
+    anim.onfinish=cleanupBall;
+    anim.oncancel=cleanupBall;
+
+    // 450ms: paper reaches mouth -> back to 2.webp (~80ms bite) + squish bounce (380ms)
+    addTimer(()=>{
+      cleanupBall();
+      stage.classList.remove('is-expect');
+      void rig.offsetWidth;
+      rig.classList.add('is-squish');
+    },450);
+
+    // 530ms: switch to 4.webp happy + bubble popup
+    addTimer(()=>{
+      state='happy';
+      stage.classList.add('is-happy');
+      showBubble(pickRandomLine());
+    },530);
+
+    // Clear squish class after 380ms
+    addTimer(()=>{rig.classList.remove('is-squish');},830);
+
+    // Stay ~2.2s -> bubble fade out (300ms) -> 200ms fade back to 2.webp
+    addTimer(()=>{hideBubble();},2730);
+    addTimer(()=>{
+      stage.classList.remove('is-happy');
+      state='idle';
+    },3030);
+  };
+
+  // Non-scroll-blocking tap detection via pointerdown / pointerup (<10px & <400ms)
+  let downX=0,downY=0,downT=0,tracking=false;
+  wrap.addEventListener('pointerdown',e=>{
+    if(mqDesktop.matches)return;
+    if(e.target.closest('a,button,.hero-mcta'))return;
+    tracking=true;
+    downX=e.clientX;downY=e.clientY;downT=performance.now();
+  },{passive:true});
+  wrap.addEventListener('pointerup',e=>{
+    if(!tracking||mqDesktop.matches)return;
+    tracking=false;
+    if(e.target.closest('a,button,.hero-mcta'))return;
+    const dist=Math.hypot(e.clientX-downX,e.clientY-downY);
+    const dt=performance.now()-downT;
+    if(dist<10&&dt<400)runFeedSequence(e.clientX,e.clientY);
+  },{passive:true});
+  wrap.addEventListener('pointercancel',()=>{tracking=false;},{passive:true});
+
+  // Keyboard accessibility (Enter / Space)
+  stage.addEventListener('keydown',e=>{
+    if(mqDesktop.matches)return;
+    if(e.key==='Enter'||e.key===' '){
+      e.preventDefault();
+      const r=stage.getBoundingClientRect();
+      runFeedSequence(r.left+r.width*0.22,r.top+r.height*0.80);
+    }
+  });
+
+  // 1s welcome bubble + 3s idle foot hint
+  addTimer(()=>{
+    if(mqDesktop.matches||interacted)return;
+    showBubble('点一下，把烦恼揉成纸团喂我！');
+  },1000);
+  addTimer(()=>{
+    if(mqDesktop.matches||interacted)return;
+    pulse.classList.add('show');
+    hint.classList.add('show');
+  },3000);
+
+  // Mobile viewport height fallback (--vh-px) & conditional side-gap feathering (100ms throttled)
+  const syncMobileMetrics=()=>{
+    if(mqDesktop.matches)return;
+    wrap.style.setProperty('--vh-px',`${window.innerHeight}px`);
+    requestAnimationFrame(()=>{
+      const hasGap=stage.getBoundingClientRect().width<document.documentElement.clientWidth-2;
+      stage.classList.toggle('has-side-gap',hasGap);
+      if(bubble.classList.contains('show'))clampBubbleInViewport();
+    });
+  };
+  let metricsThrottle=null;
+  const onViewportChange=()=>{
+    if(metricsThrottle)return;
+    metricsThrottle=setTimeout(()=>{metricsThrottle=null;syncMobileMetrics();},100);
+  };
+  syncMobileMetrics();
+  window.addEventListener('resize',onViewportChange,{passive:true});
+  window.addEventListener('orientationchange',onViewportChange,{passive:true});
+})();
+/* === Hero Stage (mobile) END === */
 
 const mToggle=$('#mToggle'),mDrawer=$('#mDrawer');
 function setDrawer(open){
@@ -1578,6 +2359,167 @@ document.addEventListener('keydown',e=>{
     else if(e.key==='ArrowRight'){e.preventDefault();showLb(lbIdx+1);}
   }
 });
+
+/* === Chapter Rhythm (mobile) START === */
+(()=>{
+  const mqMobile=window.matchMedia('(max-width: 768px)');
+  const mqReduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let io=null,navIo=null,fallbackTimer=null,navSwapTimer=null,activeNodes=[],onScrollCheck=null,curEl=null;
+
+  const CHAPTER_LABELS={
+    overview:'作品集',
+    p01:'01 · 情绪吞食者',
+    p02:'02 · LINK 动态积木',
+    p03:'03 · 智能硬件',
+    p04:'04 · IP 衍生与定制',
+    p05:'05 · 建筑设计与管理',
+    summary:'06 · 联系'
+  };
+
+  const setNavLabel=(label,immediate=false)=>{
+    if(!curEl||curEl.dataset.label===label)return;
+    curEl.dataset.label=label;
+    clearTimeout(navSwapTimer);
+    if(immediate||mqReduce.matches){
+      curEl.textContent=label;
+      curEl.classList.toggle('show',Boolean(label));
+      return;
+    }
+    curEl.classList.remove('show');
+    navSwapTimer=setTimeout(()=>{
+      if(!curEl)return;
+      curEl.textContent=label;
+      if(label)curEl.classList.add('show');
+    },140);
+  };
+
+  const syncActiveNav=()=>{
+    const secs=['overview','p01','p02','p03','p04','p05','summary'].map(id=>document.getElementById(id)).filter(Boolean);
+    const probeY=(window.innerHeight||800)*0.42;
+    let picked='overview';
+    for(const s of secs){
+      const r=s.getBoundingClientRect();
+      if(r.top<=probeY)picked=s.id;
+    }
+    setNavLabel(CHAPTER_LABELS[picked]||'',false);
+  };
+
+  const enableNavIndicator=()=>{
+    const mbar=document.querySelector('header.mbar');
+    if(!mbar)return;
+    curEl=document.createElement('span');
+    curEl.className='mbar-cur';
+    curEl.id='mbarCur';
+    curEl.setAttribute('aria-hidden','true');
+    mbar.appendChild(curEl);
+    setNavLabel(CHAPTER_LABELS.overview,true);
+    const secs=['overview','p01','p02','p03','p04','p05','summary'].map(id=>document.getElementById(id)).filter(Boolean);
+    if(typeof window.IntersectionObserver==='function'&&secs.length){
+      navIo=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            setNavLabel(CHAPTER_LABELS[entry.target.id]||'');
+          }
+        });
+      },{rootMargin:'-40% 0px -55% 0px',threshold:0});
+      secs.forEach(s=>navIo.observe(s));
+    }
+  };
+
+  const getRevealTargets=()=>{
+    const nodes=new Set();
+    // 1. Chapter headers (with oversized numbers) & 06 title
+    document.querySelectorAll('.ch .hd, #summary > h2').forEach(el=>nodes.add(el));
+    // 2. Act headings (.sub)
+    document.querySelectorAll('.ch .sub').forEach(el=>nodes.add(el));
+    // 3. Lead visual of each chapter (first .pm inside each .ch; never touches 04 merch carousel items)
+    document.querySelectorAll('.ch').forEach(ch=>{
+      const lead=ch.querySelector(':scope > .r .pm, :scope > .band .cmp, :scope > .pm');
+      if(lead&&!lead.closest('.merch-wrap'))nodes.add(lead);
+    });
+    return Array.from(nodes);
+  };
+
+  const showNode=el=>{
+    if(!el.classList.contains('cr-pending'))return;
+    el.classList.remove('cr-pending');
+    el.classList.add('cr-in');
+    if(io)io.unobserve(el);
+  };
+
+  const revealVisible=()=>{
+    const vh=window.innerHeight||800;
+    activeNodes.forEach(el=>{
+      if(!el.classList.contains('cr-pending'))return;
+      const r=el.getBoundingClientRect();
+      // Reveal if in viewport or already scrolled past
+      if(r.top<vh*0.95)showNode(el);
+    });
+  };
+
+  const revealAll=()=>{
+    activeNodes.forEach(showNode);
+    if(io){io.disconnect();io=null;}
+  };
+
+  const cleanup=()=>{
+    clearTimeout(fallbackTimer);fallbackTimer=null;
+    clearTimeout(navSwapTimer);navSwapTimer=null;
+    if(io){io.disconnect();io=null;}
+    if(navIo){navIo.disconnect();navIo=null;}
+    if(onScrollCheck){window.removeEventListener('scroll',onScrollCheck);onScrollCheck=null;}
+    if(curEl){curEl.remove();curEl=null;}
+    document.documentElement.classList.remove('js-reveal');
+    activeNodes.forEach(el=>el.classList.remove('cr-pending','cr-in'));
+    activeNodes=[];
+  };
+
+  const enable=()=>{
+    cleanup();
+    if(!mqMobile.matches)return;
+    enableNavIndicator();
+    onScrollCheck=()=>{revealVisible();syncActiveNav();};
+    window.addEventListener('scroll',onScrollCheck,{passive:true});
+    if(mqReduce.matches)return;
+    if(typeof window.IntersectionObserver!=='function')return;
+    const targets=getRevealTargets();
+    if(!targets.length)return;
+    activeNodes=targets;
+    document.documentElement.classList.add('js-reveal');
+    const vh=window.innerHeight||800;
+    const pending=[];
+    targets.forEach(el=>{
+      const r=el.getBoundingClientRect();
+      // Never hide elements already inside or above viewport on initial load
+      if(r.top>=vh*0.96){
+        el.classList.add('cr-pending');
+        pending.push(el);
+      }
+    });
+    if(!pending.length)return;
+    let ioEverRevealed=false;
+    io=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          ioEverRevealed=true;
+          showNode(entry.target);
+        }
+      });
+    },{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+    pending.forEach(el=>io.observe(el));
+    // 1.5s fallback: ensure visible elements are revealed; if IO never triggered at all, reveal everything
+    fallbackTimer=setTimeout(()=>{
+      revealVisible();
+      if(!ioEverRevealed)revealAll();
+    },1500);
+  };
+
+  enable();
+  const onChange=()=>{if(mqMobile.matches)enable();else cleanup();};
+  if(mqMobile.addEventListener)mqMobile.addEventListener('change',onChange);
+  if(mqReduce.addEventListener)mqReduce.addEventListener('change',onChange);
+})();
+/* === Chapter Rhythm (mobile) END === */
 })();
 </script>
 </body>
